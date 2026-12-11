@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Chinnazon — Sports & Digital E-Commerce Stylesheet
+   Amazon-inspired layout with sleek dark navy, electric amber & cyan accents
+   ========================================================================== */
+
+:root {
+  --chz-navy-dark: #131921;
+  --chz-navy-mid: #232f3e;
+  --chz-amber: #ff9900;
+  --chz-amber-hover: #f08804;
+  --chz-cyan: #0284c7;
+  --chz-canvas: #f2f5f9;
+  --chz-card-border: #e2e8f0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--chz-canvas);
+  color: #0f172a;
+}
+
+h1, h2, h3, h4, h5, .chz-logo-text {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Header & Search */
+.chz-topbar {
+  background-color: var(--chz-navy-dark);
+  color: #ffffff;
+}
+
+.chz-logo {
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.chz-logo:hover {
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.chz-logo-text {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+
+.chz-logo-accent {
+  color: var(--chz-amber);
+}
+
+.chz-logo-tag {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.chz-logo-smile {
+  display: block;
+  width: 66px;
+  height: 7px;
+  border-bottom: 2.5px solid var(--chz-amber);
+  border-radius: 0 0 50% 50%;
+  margin-left: 14px;
+  margin-top: -1px;
+}
+
+.chz-search-form {
+  max-width: 680px;
+}
+
+.chz-search-select {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 88px;
+  max-width: 130px;
+  white-space: nowrap;
+  background-color: #e6e9ef;
+  border: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.chz-search-input {
+  border: none;
+  font-size: 0.94rem;
+}
+
+.chz-search-input:focus,
+.chz-search-select:focus {
+  box-shadow: none;
+}
+
+.chz-search-btn {
+  background-color: var(--chz-amber);
+  color: #111827;
+  border: none;
+  padding: 0 1.15rem;
+}
+
+.chz-search-btn:hover {
+  background-color: var(--chz-amber-hover);
+  color: #111827;
+}
+
+.chz-nav-action,
+.chz-cart-btn {
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  line-height: 1.2;
+}
+
+.chz-nav-action:hover,
+.chz-cart-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.chz-nav-sub {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+
+.chz-nav-main {
+  font-size: 0.88rem;
+  color: #ffffff;
+}
+
+.chz-cart-badge {
+  position: absolute;
+  top: -2px;
+  left: 22px;
+  background-color: var(--chz-amber);
+  color: #111827;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Subbar */
+.chz-subbar {
+  background-color: var(--chz-navy-mid);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chz-subnav-link {
+  color: #e2e8f0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.chz-subnav-link:hover,
+.chz-subnav-link.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.chz-api-pill {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  display: inline-block;
+}
+
+.chz-admin-entry-btn {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.chz-admin-entry-btn:hover {
+  color: #ffffff;
+  filter: brightness(1.08);
+}
+
+/* Hero Banner */
+.chz-hero {
+  min-height: 360px;
+  background-color: #0b1120;
+  display: flex;
+  align-items: center;
+}
+
+.chz-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+}
+
+.chz-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 14, 28, 0.96) 0%,
+    rgba(9, 14, 28, 0.85) 48%,
+    rgba(9, 14, 28, 0.35) 100%
+  );
+}
+
+.chz-hero-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+}
+
+.chz-hero-title {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.chz-hero-desc {
+  color: #cbd5e1;
+  max-width: 560px;
+  font-size: 1rem;
+}
+
+.chz-btn-amber {
+  background-color: var(--chz-amber);
+  color: #111827;
+  font-weight: 700;
+  border: none;
+}
+
+.chz-btn-amber:hover,
+.chz-btn-amber:focus {
+  background-color: var(--chz-amber-hover);
+  color: #111827;
+}
+
+.chz-btn-cyan {
+  background-color: var(--chz-cyan);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.chz-btn-cyan:hover,
+.chz-btn-cyan:focus {
+  background-color: #0369a1;
+  color: #ffffff;
+}
+
+/* Role Strip */
+.chz-role-strip {
+  background-color: #ffffff;
+  border: 1px solid var(--chz-card-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Product Cards */
+.chz-product-card {
+  background: #ffffff;
+  border: 1px solid var(--chz-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chz-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+  border-color: #94a3b8;
+}
+
+.chz-product-img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+.chz-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.chz-product-card:hover .chz-product-img {
+  transform: scale(1.04);
+}
+
+.chz-type-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.chz-type-sports {
+  background: rgba(255, 153, 0, 0.94);
+  color: #111827;
+}
+
+.chz-type-digital {
+  background: rgba(2, 132, 199, 0.94);
+  color: #ffffff;
+}
+
+.chz-audit-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.24rem 0.55rem;
+  border-radius: 6px;
+}
+
+.chz-price-now {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.chz-discount-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* Admin Console Shell */
+.chz-admin-shell {
+  background: #ffffff;
+  border: 2px solid #fecaca;
+  box-shadow: 0 12px 32px rgba(220, 38, 38, 0.08);
+}
+
+.chz-kpi-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.chz-admin-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+/* Footer */
+.chz-footer {
+  background-color: var(--chz-navy-dark);
+}
+
+@media (max-width: 767.98px) {
+  .chz-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 14, 28, 0.85) 0%,
+      rgba(9, 14, 28, 0.94) 100%
+    );
+  }
+}

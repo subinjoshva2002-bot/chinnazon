@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinnazon | Sports Gear, Arena Spots &amp; Digital Marketplace</title>
+  <meta
+    name="description"
+    content="Chinnazon — Dynamic Amazon-style e-commerce marketplace for sports equipment, training spots, and instant digital items with User Seller Launch and Admin Audit Controls."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+
+  <!-- Font Awesome 6.5.2 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       AMAZON-STYLE STICKY HEADER & SEARCH BAR
+       ========================================================= -->
+  <header class="chz-header sticky-top">
+    <div class="chz-topbar py-2">
+      <div class="container-fluid px-3 px-lg-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 gap-lg-3">
+          <!-- Brand Logo -->
+          <a href="#storefront" class="chz-logo text-decoration-none d-flex flex-column" id="brandHomeBtn">
+            <div class="d-flex align-items-baseline gap-1">
+              <span class="chz-logo-text">chinna<span class="chz-logo-accent">zon</span></span>
+              <span class="chz-logo-tag">.store</span>
+            </div>
+            <span class="chz-logo-smile" aria-hidden="true"></span>
+          </a>
+
+          <!-- Delivery Info (Desktop) -->
+          <div class="d-none xl-flex d-xl-flex align-items-center gap-2 text-white-50 small chz-deliver-pill">
+            <i class="fa-solid fa-bolt text-warning"></i>
+            <div class="lh-sm">
+              <span class="d-block text-white-50" style="font-size: 0.7rem;">Sports &amp; Digital</span>
+              <strong class="text-white" style="font-size: 0.82rem;">Express + Instant</strong>
+            </div>
+          </div>
+
+          <!-- Integrated Search Bar -->
+          <form id="searchForm" class="chz-search-form flex-grow-1 order-3 order-lg-2" role="search">
+            <div class="input-group">
+              <select id="searchCategorySelect" class="form-select chz-search-select" aria-label="Category filter">
+                <option value="all">All</option>
+                <option value="Sports">Sports</option>
+                <option value="Digital">Digital</option>
+              </select>
+              <input
+                type="search"
+                id="searchInput"
+                class="form-control chz-search-input"
+                placeholder="Search Chinnazon for sports gear, arena spots, UI kits, e-books..."
+                aria-label="Search products"
+              />
+              <button class="btn chz-search-btn" type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Right Actions: Account, Launch, Orders, Cart -->
+          <div class="d-flex align-items-center gap-2 order-2 order-lg-3">
+            <!-- Account / Auth Button -->
+            <button
+              id="authNavBtn"
+              type="button"
+              class="btn chz-nav-action text-start"
+              data-bs-toggle="modal"
+              data-bs-target="#authModal"
+            >
+              <span class="d-block chz-nav-sub" id="authGreeting">Hello, Sign in</span>
+              <strong class="d-flex align-items-center gap-1 chz-nav-main" id="authRoleLabel">
+                Account &amp; Role <i class="fa-solid fa-caret-down small"></i>
+              </strong>
+            </button>
+
+            <!-- Logout Button (Visible when signed in) -->
+            <button
+              id="logoutBtn"
+              type="button"
+              class="btn chz-nav-action d-none"
+              title="Sign Out"
+              aria-label="Sign Out"
+            >
+              <i class="fa-solid fa-right-from-bracket text-warning"></i>
+            </button>
+
+            <!-- Orders Button -->
+            <button
+              id="ordersNavBtn"
+              type="button"
+              class="btn chz-nav-action d-none d-sm-inline-flex flex-column align-items-start"
+            >
+              <span class="chz-nav-sub">Downloads &amp;</span>
+              <strong class="chz-nav-main">Orders</strong>
+            </button>
+
+            <!-- Cart Button -->
+            <button
+              id="cartNavBtn"
+              type="button"
+              class="btn chz-cart-btn position-relative d-flex align-items-center gap-2"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartOffcanvas"
+              aria-controls="cartOffcanvas"
+            >
+              <i class="fa-solid fa-cart-shopping fs-5"></i>
+              <span id="cartCountBadge" class="chz-cart-badge">0</span>
+              <span class="d-none d-md-inline fw-bold small">Cart</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Navigation Strip -->
+    <nav class="chz-subbar py-1" aria-label="Marketplace Categories">
+      <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-1 gap-md-2">
+          <button type="button" class="btn chz-subnav-link active" data-quick-type="all">
+            <i class="fa-solid fa-border-all me-1"></i>All Marketplace
+          </button>
+          <button type="button" class="btn chz-subnav-link" data-quick-type="Sports">
+            <i class="fa-solid fa-medal me-1 text-warning"></i>Sports &amp; Spots
+          </button>
+          <button type="button" class="btn chz-subnav-link" data-quick-type="Digital">
+            <i class="fa-solid fa-cloud-arrow-down me-1 text-info"></i>Digital Items
+          </button>
+          <button type="button" class="btn chz-subnav-link" id="openLaunchBtn">
+            <i class="fa-solid fa-rocket me-1 text-success"></i>Sell / Launch Product
+          </button>
+          <button type="button" class="btn chz-subnav-link" id="myListingsBtn">
+            <i class="fa-solid fa-box-open me-1"></i>My Launched Items
+          </button>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span id="apiStatusPill" class="chz-api-pill">
+            <span class="status-dot"></span> <span id="apiStatusText">Connecting...</span>
+          </span>
+          <button type="button" class="btn btn-sm chz-admin-entry-btn" id="toggleAdminConsoleBtn">
+            <i class="fa-solid fa-shield-halved me-1"></i>Admin Audit Console
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO BANNER
+         ========================================================= -->
+    <section id="storefront" class="chz-hero position-relative overflow-hidden">
+      <img src="assets/hero-chinnazon.jpg" alt="Chinnazon Sports and Digital Marketplace" class="chz-hero-bg" />
+      <div class="chz-hero-overlay"></div>
+      <div class="container-fluid px-3 px-lg-5 position-relative z-2 py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-7 col-xl-6 text-white">
+            <span class="chz-hero-eyebrow mb-3 d-inline-flex align-items-center gap-2">
+              <i class="fa-solid fa-fire text-warning"></i>
+              CHINNAZON MARKETPLACE • SPORTS &amp; DIGITAL DROPS
+            </span>
+            <h1 class="chz-hero-title mb-3">
+              Gear Up in <span class="text-warning">Sports</span>.<br />
+              Unlock Instant <span class="text-info">Digital</span> Tools.
+            </h1>
+            <p class="chz-hero-desc mb-4">
+              Shop pro athletic gear, turf spot passes, UI design kits, and engineering courses—or sign in as a Seller
+              to launch your own listing with real-time Admin quality auditing.
+            </p>
+            <div class="d-flex flex-wrap gap-2 gap-md-3">
+              <button type="button" class="btn chz-btn-amber" id="heroShopSports">
+                <i class="fa-solid fa-running me-2"></i>Shop Sports &amp; Spots
+              </button>
+              <button type="button" class="btn chz-btn-cyan" id="heroShopDigital">
+                <i class="fa-solid fa-download me-2"></i>Explore Digital Items
+              </button>
+              <button type="button" class="btn btn-outline-light fw-semibold" id="heroSellBtn">
+                <i class="fa-solid fa-plus me-2"></i>Launch a Product
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ADMIN AUDIT & ACCESS CONTROL PANEL (Hidden unless Admin)
+         ========================================================= -->
+    <section id="adminPanelSection" class="container-fluid px-3 px-lg-4 mt-4 d-none">
+      <div class="chz-admin-shell p-3 p-md-4 rounded-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge bg-danger-subtle text-danger border border-danger-subtle mb-1">
+              <i class="fa-solid fa-lock-open me-1"></i>ADMIN ACCESS CONTROL ACTIVE
+            </span>
+            <h2 class="h4 fw-bold mb-0">Chinnazon Admin Audit &amp; Product Control Console</h2>
+            <p class="text-muted small mb-0">
+              Full authority to audit, rename, edit pricing/details, approve/flag, or delete any user-launched product.
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-primary" id="adminNewProductBtn">
+              <i class="fa-solid fa-plus me-1"></i>Add Official Product
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="closeAdminConsoleBtn">
+              <i class="fa-solid fa-xmark me-1"></i>Hide Console
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin KPI Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="chz-kpi-card p-3">
+              <small class="text-muted d-block">Total Catalog</small>
+              <strong class="fs-4" id="kpiTotalProducts">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="chz-kpi-card p-3">
+              <small class="text-muted d-block">User-Launched</small>
+              <strong class="fs-4 text-primary" id="kpiUserLaunched">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="chz-kpi-card p-3">
+              <small class="text-muted d-block">Pending Audit</small>
+              <strong class="fs-4 text-warning" id="kpiPendingAudit">0</strong>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="chz-kpi-card p-3">
+              <small class="text-muted d-block">Audit Events</small>
+              <strong class="fs-4 text-success" id="kpiAuditCount">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Console Tabs -->
+        <ul class="nav nav-pills mb-3 gap-2" id="adminTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-audit-products" data-bs-toggle="pill" data-bs-target="#pane-audit-products" type="button" role="tab">
+              <i class="fa-solid fa-pen-to-square me-1"></i>Audit &amp; Edit Products
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-audit-logs" data-bs-toggle="pill" data-bs-target="#pane-audit-logs" type="button" role="tab">
+              <i class="fa-solid fa-clock-rotate-left me-1"></i>Audit Trail Logs
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-users" data-bs-toggle="pill" data-bs-target="#pane-users" type="button" role="tab">
+              <i class="fa-solid fa-users me-1"></i>Registered Accounts
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Tab 1: Products Audit Table -->
+          <div class="tab-pane fade show active" id="pane-audit-products" role="tabpanel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="btn-group btn-group-sm" role="group" aria-label="Admin product filter">
+                <button type="button" class="btn btn-outline-dark active admin-filter-btn" data-admin-filter="all">All</button>
+                <button type="button" class="btn btn-outline-dark admin-filter-btn" data-admin-filter="user-launched">User-Launched</button>
+                <button type="button" class="btn btn-outline-dark admin-filter-btn" data-admin-filter="Pending Audit">Pending Audit</button>
+                <button type="button" class="btn btn-outline-dark admin-filter-btn" data-admin-filter="Verified">Verified</button>
+                <button type="button" class="btn btn-outline-dark admin-filter-btn" data-admin-filter="Flagged">Flagged</button>
+              </div>
+              <small class="text-muted">Click <strong>Edit</strong> on any row to modify name, price, category, description, or audit status.</small>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle chz-admin-table mb-0">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Seller / Owner</th>
+                    <th>Audit Status</th>
+                    <th>Last Edited By</th>
+                    <th class="text-end">Admin Controls</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Audit Trail -->
+          <div class="tab-pane fade" id="pane-audit-logs" role="tabpanel">
+            <div class="table-responsive">
+              <table class="table table-sm table-striped align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Time (UTC)</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Product / Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAuditLogsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Registered Users -->
+          <div class="tab-pane fade" id="pane-users" role="tabpanel">
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STOREFRONT TOOLBAR & PRODUCT CATALOG GRID
+         ========================================================= -->
+    <section class="container-fluid px-3 px-lg-4 py-4">
+      <!-- Role Banner / Quick Access Info -->
+      <div class="chz-role-strip p-3 rounded-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <span class="badge text-bg-dark" id="sessionBadge">Guest Mode</span>
+          <span class="small text-muted" id="sessionHint">
+            Sign in as <strong>User</strong> to launch Sports/Digital products, or <strong>Admin</strong> to audit &amp; edit user-launched listings.
+          </span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-primary" id="quickDemoUserBtn">
+            <i class="fa-solid fa-user me-1"></i>Quick Login: User
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-danger" id="quickDemoAdminBtn">
+            <i class="fa-solid fa-user-shield me-1"></i>Quick Login: Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <h2 class="h5 fw-bold mb-0 me-2" id="catalogHeading">All Chinnazon Listings</h2>
+          <span class="badge rounded-pill text-bg-secondary" id="resultsCountBadge">0 items</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="btn-group btn-group-sm" role="group" aria-label="Filter items">
+            <button type="button" class="btn btn-outline-secondary active filter-pill" data-filter-scope="all">All</button>
+            <button type="button" class="btn btn-outline-secondary filter-pill" data-filter-scope="Sports">Sports</button>
+            <button type="button" class="btn btn-outline-secondary filter-pill" data-filter-scope="Digital">Digital</button>
+            <button type="button" class="btn btn-outline-secondary filter-pill" data-filter-scope="user-launched">User-Launched</button>
+          </div>
+
+          <select id="sortSelect" class="form-select form-select-sm w-auto" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Products Grid -->
+      <div class="row g-4" id="productGrid"></div>
+
+      <!-- Empty State -->
+      <div id="emptyCatalogState" class="text-center py-5 d-none">
+        <i class="fa-solid fa-box-open fs-1 text-muted mb-3"></i>
+        <h3 class="h5">No matching products found</h3>
+        <p class="text-muted small mb-3">Try clearing your search or switching category filters.</p>
+        <button type="button" class="btn btn-sm chz-btn-amber" id="resetFiltersBtn">Reset All Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="chz-footer mt-5 py-4 text-white-50">
+    <div class="container-fluid px-3 px-lg-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="small">
+        <strong class="text-white">chinnazon</strong> &mdash; Sports Gear, Arena Spots &amp; Digital Marketplace.
+      </div>
+      <div class="small">
+        Demo Logins: <code>user@chinnazon.com / user123</code> &bull; <code>admin@chinnazon.com / admin123</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: SIGN IN / REGISTER
+       ========================================================= -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="authModalLabel">Sign in to Chinnazon</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="loginTabBtn" data-bs-toggle="tab" data-bs-target="#loginTabPane" type="button" role="tab">
+                Sign In
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="registerTabBtn" data-bs-toggle="tab" data-bs-target="#registerTabPane" type="button" role="tab">
+                Create User Account
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Sign In Form -->
+            <div class="tab-pane fade show active" id="loginTabPane" role="tabpanel">
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="loginEmail" placeholder="name@chinnazon.com" required />
+                </div>
+                <div class="mb-3">
+                  <label for="loginPassword" class="form-label">Password</label>
+                  <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+                </div>
+                <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+                <button type="submit" class="btn chz-btn-amber w-100 mb-3">Sign In</button>
+              </form>
+
+              <div class="p-3 bg-light rounded-3 border">
+                <small class="fw-bold d-block mb-2 text-dark">One-Click Demo Credentials:</small>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" id="fillUserDemoBtn">
+                    <i class="fa-solid fa-user me-1"></i>User (Seller)
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1" id="fillAdminDemoBtn">
+                    <i class="fa-solid fa-user-shield me-1"></i>Admin (Audit/Edit)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="tab-pane fade" id="registerTabPane" role="tabpanel">
+              <form id="registerForm">
+                <div class="mb-3">
+                  <label for="regName" class="form-label">Full Name</label>
+                  <input type="text" class="form-control" id="regName" placeholder="e.g., Arjun Nair" required />
+                </div>
+                <div class="mb-3">
+                  <label for="regEmail" class="form-label">Email address</label>
+                  <input type="email" class="form-control" id="regEmail" placeholder="arjun@example.com" required />
+                </div>
+                <div class="mb-3">
+                  <label for="regPassword" class="form-label">Password (min 4 characters)</label>
+                  <input type="password" class="form-control" id="regPassword" minlength="4" required />
+                </div>
+                <div id="registerError" class="alert alert-danger py-2 small d-none"></div>
+                <button type="submit" class="btn chz-btn-cyan w-100">Create Account &amp; Sign In</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: LAUNCH PRODUCT (USER SELLER) / ADMIN EDIT PRODUCT
+       ========================================================= -->
+  <div class="modal fade" id="productEditorModal" tabindex="-1" aria-labelledby="productEditorTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span id="editorModeBadge" class="badge text-bg-primary mb-1">Seller Launch</span>
+            <h5 class="modal-title fw-bold" id="productEditorTitle">Launch a New Product on Chinnazon</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="productEditorForm">
+          <div class="modal-body">
+            <input type="hidden" id="editProdId" />
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="editProdName" class="form-label fw-semibold">Product Name *</label>
+                <input type="text" class="form-control" id="editProdName" placeholder="e.g., Pro Cricket Kit / React UI Bundle" required />
+              </div>
+              <div class="col-md-4">
+                <label for="editProdType" class="form-label fw-semibold">Item Type *</label>
+                <select id="editProdType" class="form-select" required>
+                  <option value="Sports">Sports / Spot Pass</option>
+                  <option value="Digital">Digital Item</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="editProdCategory" class="form-label fw-semibold">Category *</label>
+                <input type="text" class="form-control" id="editProdCategory" placeholder="e.g., Footwear, UI Kits, Courses" required />
+              </div>
+              <div class="col-md-3">
+                <label for="editProdPrice" class="form-label fw-semibold">Selling Price ($) *</label>
+                <input type="number" step="0.01" min="0.5" class="form-control" id="editProdPrice" required />
+              </div>
+              <div class="col-md-3">
+                <label for="editProdOriginalPrice" class="form-label fw-semibold">MRP / List Price ($)</label>
+                <input type="number" step="0.01" min="0.5" class="form-control" id="editProdOriginalPrice" />
+              </div>
+
+              <div class="col-md-4" id="stockFieldGroup">
+                <label for="editProdStock" class="form-label fw-semibold">Available Stock / Spots</label>
+                <input type="number" min="0" class="form-control" id="editProdStock" value="20" />
+              </div>
+              <div class="col-md-4 d-none" id="digitalFormatGroup">
+                <label for="editProdDigitalFormat" class="form-label fw-semibold">Digital Format &amp; Size</label>
+                <input type="text" class="form-control" id="editProdDigitalFormat" placeholder="e.g., ZIP / PDF • 120 MB" />
+              </div>
+              <div class="col-md-8">
+                <label for="editProdImagePreset" class="form-label fw-semibold">Product Image</label>
+                <select id="editProdImagePreset" class="form-select">
+                  <option value="assets/prod-running-shoes.jpg">Sports: Aero Running Shoes</option>
+                  <option value="assets/prod-badminton-racket.jpg">Sports: Carbon Racket Set</option>
+                  <option value="assets/prod-smartwatch.jpg">Sports: GPS Smartwatch</option>
+                  <option value="assets/prod-digital-ui-kit.jpg">Digital: SaaS UI Design Kit</option>
+                  <option value="assets/prod-digital-course.jpg">Digital: Masterclass &amp; E-Book</option>
+                </select>
+              </div>
+
+              <div class="col-12">
+                <label for="editProdDesc" class="form-label fw-semibold">Product Description *</label>
+                <textarea class="form-control" id="editProdDesc" rows="3" placeholder="Describe features, specs, or digital deliverables..." required></textarea>
+              </div>
+
+              <!-- Admin-Only Audit Controls -->
+              <div class="col-12 d-none" id="adminAuditFields">
+                <div class="p-3 rounded-3 border border-danger-subtle bg-danger-subtle bg-opacity-10">
+                  <h6 class="fw-bold text-danger mb-2">
+                    <i class="fa-solid fa-shield-halved me-1"></i>Admin Audit &amp; Access Control
+                  </h6>
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <label for="editProdAuditStatus" class="form-label fw-semibold">Audit Status</label>
+                      <select id="editProdAuditStatus" class="form-select">
+                        <option value="Verified">Verified (Approved)</option>
+                        <option value="Pending Audit">Pending Audit</option>
+                        <option value="Flagged">Flagged (Needs Fix)</option>
+                        <option value="Rejected">Rejected (Hidden)</option>
+                      </select>
+                    </div>
+                    <div class="col-md-8">
+                      <label for="editProdAuditNote" class="form-label fw-semibold">Admin Audit Note</label>
+                      <input type="text" class="form-control" id="editProdAuditNote" placeholder="e.g., Adjusted title & verified digital specs." />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="editorError" class="alert alert-danger py-2 small mt-3 d-none"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn chz-btn-amber" id="saveProductBtn">
+              <i class="fa-solid fa-check me-1"></i>Publish Product
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PRODUCT QUICK DETAIL
+       ========================================================= -->
+  <div class="modal fade" id="productDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="detailTitle">Product Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-md-5">
+              <img id="detailImg" src="" alt="" class="img-fluid rounded-3 border w-100" />
+            </div>
+            <div class="col-md-7">
+              <div class="d-flex flex-wrap gap-2 mb-2" id="detailBadges"></div>
+              <p class="small text-muted mb-2" id="detailSeller"></p>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-3 fw-bold text-dark" id="detailPrice"></span>
+                <span class="text-muted text-decoration-line-through" id="detailOrigPrice"></span>
+              </div>
+              <p id="detailDesc" class="mb-3"></p>
+              <p class="small fw-semibold text-success mb-2" id="detailDelivery"></p>
+              <p class="small text-muted mb-0" id="detailAuditNote"></p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn chz-btn-amber" id="detailAddCartBtn">
+            <i class="fa-solid fa-cart-plus me-1"></i>Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: ORDERS & INSTANT DIGITAL DOWNLOADS
+       ========================================================= -->
+  <div class="modal fade" id="ordersModal" tabindex="-1" aria-labelledby="ordersModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="ordersModalLabel">
+            <i class="fa-solid fa-box-archive me-2 text-warning"></i>Your Orders &amp; Digital Downloads
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="ordersBody">
+          <p class="text-muted mb-0">No orders placed yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OFFCANVAS: SHOPPING CART
+       ========================================================= -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+        <i class="fa-solid fa-cart-shopping text-warning me-2"></i>Chinnazon Cart
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cartItemsList" class="flex-grow-1 overflow-auto"></div>
+
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="text-muted">Subtotal</span>
+          <strong class="fs-5" id="cartSubtotal">$0.00</strong>
+        </div>
+        <p class="small text-muted mb-3">
+          Digital items unlock instant download keys immediately after checkout.
+        </p>
+        <button type="button" id="checkoutBtn" class="btn chz-btn-amber w-100 fw-bold">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container (bottom-left so it never occludes right-side Cart Checkout) -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index: 1095;">
+    <div id="chzToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="chzToastMsg">Updated!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3.3 JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script src="app.js"></script>
+</body>
+</html>

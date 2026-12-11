@@ -1,0 +1,229 @@
+{
+    "users":  [
+                  {
+                      "id":  "u-admin-1",
+                      "name":  "Chinna Admin",
+                      "email":  "admin@chinnazon.com",
+                      "password":  "admin123",
+                      "role":  "admin",
+                      "joinedAt":  "2026-01-10T09:00:00Z"
+                  },
+                  {
+                      "id":  "u-seller-1",
+                      "name":  "Rohan Verma",
+                      "email":  "user@chinnazon.com",
+                      "password":  "user123",
+                      "role":  "user",
+                      "joinedAt":  "2026-03-15T11:30:00Z"
+                  },
+                  {
+                      "id":  "u-seller-2",
+                      "name":  "Meera Kapoor",
+                      "email":  "meera@chinnazon.com",
+                      "password":  "user123",
+                      "role":  "user",
+                      "joinedAt":  "2026-06-02T14:20:00Z"
+                  }
+              ],
+    "products":  [
+                     {
+                         "id":  "prod-101",
+                         "name":  "AeroCarbon Pro Running Shoes",
+                         "type":  "Sports",
+                         "category":  "Footwear \u0026 Athletics",
+                         "price":  129.99,
+                         "originalPrice":  169.99,
+                         "stock":  24,
+                         "rating":  4.8,
+                         "reviewsCount":  318,
+                         "image":  "assets/prod-running-shoes.jpg",
+                         "description":  "Ultra-lightweight carbon-plated marathon running shoes engineered for maximum energy return, breathable mesh airflow, and all-weather wet-grip traction.",
+                         "deliveryInfo":  "Free Express Delivery • 2-Day Shipping",
+                         "digitalFormat":  "",
+                         "ownerEmail":  "admin@chinnazon.com",
+                         "ownerName":  "Chinnazon Official",
+                         "isUserLaunched":  false,
+                         "auditStatus":  "Verified",
+                         "auditNote":  "Official catalog item",
+                         "lastEditedBy":  "admin@chinnazon.com",
+                         "updatedAt":  "2026-12-01T10:00:00Z"
+                     },
+                     {
+                         "id":  "prod-102",
+                         "name":  "Titan-X Carbon Badminton Racket Set",
+                         "type":  "Sports",
+                         "category":  "Racket Sports",
+                         "price":  84.50,
+                         "originalPrice":  110.00,
+                         "stock":  18,
+                         "rating":  4.7,
+                         "reviewsCount":  142,
+                         "image":  "assets/prod-badminton-racket.jpg",
+                         "description":  "High-modulus graphite frame racket with isometric sweet-spot geometry, factory strung at 26 lbs tension, paired with 6 tournament feather shuttlecocks.",
+                         "deliveryInfo":  "Free Delivery • Includes Protective Carry Sleeve",
+                         "digitalFormat":  "",
+                         "ownerEmail":  "user@chinnazon.com",
+                         "ownerName":  "Rohan Verma",
+                         "isUserLaunched":  true,
+                         "auditStatus":  "Verified",
+                         "auditNote":  "Approved by Admin after spec verification",
+                         "lastEditedBy":  "admin@chinnazon.com",
+                         "updatedAt":  "2026-12-05T15:30:00Z"
+                     },
+                     {
+                         "id":  "prod-103",
+                         "name":  "Apex Pulse GPS Multisport Smartwatch",
+                         "type":  "Sports",
+                         "category":  "Sports Wearables",
+                         "price":  199.00,
+                         "originalPrice":  249.00,
+                         "stock":  12,
+                         "rating":  4.9,
+                         "reviewsCount":  489,
+                         "image":  "assets/prod-smartwatch.jpg",
+                         "description":  "5ATM waterproof titanium sports watch featuring dual-band GPS tracking, continuous VO2 Max \u0026 heart-rate zones, and 18-day endurance battery life.",
+                         "deliveryInfo":  "Free Prime Chinnazon Delivery",
+                         "digitalFormat":  "",
+                         "ownerEmail":  "admin@chinnazon.com",
+                         "ownerName":  "Chinnazon Official",
+                         "isUserLaunched":  false,
+                         "auditStatus":  "Verified",
+                         "auditNote":  "Official catalog item",
+                         "lastEditedBy":  "admin@chinnazon.com",
+                         "updatedAt":  "2026-12-02T08:45:00Z"
+                     },
+                     {
+                         "id":  "prod-104",
+                         "name":  "Pro SaaS UI \u0026 Bootstrap 5 Design Kit (Audited)",
+                         "type":  "Digital",
+                         "category":  "UI Kits \u0026 Templates",
+                         "price":  34,
+                         "originalPrice":  69,
+                         "stock":  999,
+                         "rating":  4.9,
+                         "reviewsCount":  276,
+                         "image":  "assets/prod-digital-ui-kit.jpg",
+                         "description":  "Complete commercial-license digital bundle with 120+ glassmorphic dashboard components, Figma source files, dark/light tokens, and responsive HTML/CSS/JS templates.",
+                         "deliveryInfo":  "Instant Digital Download",
+                         "digitalFormat":  "ZIP Archive (Figma + HTML5/JS) • 240 MB",
+                         "ownerEmail":  "user@chinnazon.com",
+                         "ownerName":  "Rohan Verma",
+                         "isUserLaunched":  true,
+                         "auditStatus":  "Verified",
+                         "auditNote":  "Verified digital assets and commercial license bundle.",
+                         "lastEditedBy":  "admin@chinnazon.com",
+                         "updatedAt":  "2026-12-11T04:55:14Z"
+                     },
+                     {
+                         "id":  "prod-105",
+                         "name":  "Full-Stack IoT \u0026 Python Masterclass Bundle",
+                         "type":  "Digital",
+                         "category":  "Courses \u0026 E-Books",
+                         "price":  49.99,
+                         "originalPrice":  89.99,
+                         "stock":  999,
+                         "rating":  4.8,
+                         "reviewsCount":  195,
+                         "image":  "assets/prod-digital-course.jpg",
+                         "description":  "Digital video course + 320-page PDF engineering handbook covering Raspberry Pi Pico, Arduino telemetry, MySQL APIs, and production deployment.",
+                         "deliveryInfo":  "Instant Digital Download + Lifetime Key",
+                         "digitalFormat":  "MP4 + PDF + Source Code ZIP • 1.4 GB",
+                         "ownerEmail":  "meera@chinnazon.com",
+                         "ownerName":  "Meera Kapoor",
+                         "isUserLaunched":  true,
+                         "auditStatus":  "Pending Audit",
+                         "auditNote":  "Newly launched by seller Meera Kapoor",
+                         "lastEditedBy":  "meera@chinnazon.com",
+                         "updatedAt":  "2026-12-10T18:10:00Z"
+                     },
+                     {
+                         "id":  "prod-106",
+                         "name":  "Pro Turf Football \u0026 Agility Cone Training Spot Pass",
+                         "type":  "Sports",
+                         "category":  "Sports Spots \u0026 Training",
+                         "price":  24.99,
+                         "originalPrice":  35.00,
+                         "stock":  40,
+                         "rating":  4.6,
+                         "reviewsCount":  88,
+                         "image":  "assets/prod-running-shoes.jpg",
+                         "description":  "Weekend 90-minute floodlit turf slot \u0026 agility drill pass plus digital match-stats scorecard access at partner Chinnazon Arena venues.",
+                         "deliveryInfo":  "Instant QR Spot Pass + Venue Check-In",
+                         "digitalFormat":  "QR Pass + PDF Ticket",
+                         "ownerEmail":  "meera@chinnazon.com",
+                         "ownerName":  "Meera Kapoor",
+                         "isUserLaunched":  true,
+                         "auditStatus":  "Verified",
+                         "auditNote":  "Venue partner verified",
+                         "lastEditedBy":  "admin@chinnazon.com",
+                         "updatedAt":  "2026-12-09T09:15:00Z"
+                     }
+                 ],
+    "orders":  [
+                   {
+                       "id":  "ORD-25623",
+                       "buyerEmail":  "user@chinnazon.com",
+                       "buyerName":  "Rohan Verma",
+                       "items":  [
+                                     {
+                                         "id":  "prod-104",
+                                         "name":  "Pro SaaS UI \u0026 Bootstrap 5 Design Kit",
+                                         "type":  "Digital",
+                                         "price":  39.00,
+                                         "qty":  1,
+                                         "digitalFormat":  "ZIP Archive (Figma + HTML5/JS) • 240 MB",
+                                         "licenseKey":  "CHZ-EAC22569"
+                                     }
+                                 ],
+                       "total":  39,
+                       "createdAt":  "2026-12-11T04:51:17Z"
+                   }
+               ],
+    "auditLogs":  [
+                      {
+                          "id":  "log-5f6f4c3c",
+                          "timestamp":  "2026-12-11T04:55:14Z",
+                          "actor":  "admin@chinnazon.com",
+                          "action":  "ADMIN_EDITED_PRODUCT",
+                          "targetId":  "prod-104",
+                          "targetName":  "Pro SaaS UI \u0026 Bootstrap 5 Design Kit (Audited)",
+                          "details":  "Renamed \u0027Pro SaaS UI \u0026 Bootstrap 5 Design Kit\u0027 -\u003e \u0027Pro SaaS UI \u0026 Bootstrap 5 Design Kit (Audited)\u0027; Status: Verified; Price: $34."
+                      },
+                      {
+                          "id":  "log-5b56110a",
+                          "timestamp":  "2026-12-11T04:51:18Z",
+                          "actor":  "user@chinnazon.com",
+                          "action":  "PLACED_ORDER",
+                          "targetId":  "ORD-25623",
+                          "targetName":  "ORD-25623",
+                          "details":  "Checkout completed ($39)."
+                      },
+                      {
+                          "id":  "log-1",
+                          "timestamp":  "2026-12-09T09:15:00Z",
+                          "actor":  "admin@chinnazon.com",
+                          "action":  "VERIFIED_PRODUCT",
+                          "targetId":  "prod-106",
+                          "targetName":  "Pro Turf Football \u0026 Agility Cone Training Spot Pass",
+                          "details":  "Verified venue partner details and published listing."
+                      },
+                      {
+                          "id":  "log-2",
+                          "timestamp":  "2026-12-10T11:20:00Z",
+                          "actor":  "user@chinnazon.com",
+                          "action":  "LAUNCHED_PRODUCT",
+                          "targetId":  "prod-104",
+                          "targetName":  "Pro SaaS UI \u0026 Bootstrap 5 Design Kit",
+                          "details":  "Seller submitted new Digital product for marketplace."
+                      },
+                      {
+                          "id":  "log-3",
+                          "timestamp":  "2026-12-10T18:10:00Z",
+                          "actor":  "meera@chinnazon.com",
+                          "action":  "LAUNCHED_PRODUCT",
+                          "targetId":  "prod-105",
+                          "targetName":  "Full-Stack IoT \u0026 Python Masterclass Bundle",
+                          "details":  "Seller submitted new Digital course bundle."
+                      }
+                  ]
+}
